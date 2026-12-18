@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --brand-burgundy: #A32A29;
+    --brand-burgundy-hover: #8B1E1E;
+    --brand-burgundy-light: #FDF2F2;
+    --brand-burgundy-border: #FCA5A5;
+    --brand-gold: #D97706;
+    color-scheme: light;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+  }
+
+  html {
+    min-width: 320px;
+    background: #fff;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
+  html.dark {
+    background: #020617;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: #fff;
+    color: #0f172a;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .dark body {
+    background: #020617;
+    color: #f1f5f9;
+  }
+
+  ::selection {
+    background: rgb(163 42 41 / 15%);
+    color: var(--brand-burgundy);
+  }
+
+  :where(button, a, input, select, textarea):focus-visible {
+    outline: 2px solid rgb(163 42 41 / 70%);
+    outline-offset: 2px;
+  }
+
+  .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .font-mono-numbers {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .banking-tools-marquee {
+    overflow: hidden;
+  }
+
+  .banking-tools-track {
+    display: flex;
+    width: max-content;
+    animation: banking-tools-scroll 36s linear infinite;
+  }
+
+  .banking-tools-marquee:hover .banking-tools-track,
+  .banking-tools-marquee:focus-within .banking-tools-track {
+    animation-play-state: paused;
+  }
+
+  .banking-tools-group {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 3rem;
+    padding-right: 3rem;
+  }
+
+  @keyframes banking-tools-scroll {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Route-change progress bar and skeleton shimmer */
+  .gb-progress {
+    animation: gb-progress-slide 1.1s ease-in-out infinite;
+  }
+
+  @keyframes gb-progress-slide {
+    from {
+      transform: translateX(-120%);
+    }
+
+    to {
+      transform: translateX(320%);
+    }
+  }
+
+  .gb-skeleton {
+    background: linear-gradient(100deg, rgb(226 232 240) 40%, rgb(241 245 249) 50%, rgb(226 232 240) 60%);
+    background-size: 200% 100%;
+    animation: gb-skeleton-shimmer 1.4s ease-in-out infinite;
+  }
+
+  .dark .gb-skeleton {
+    background: linear-gradient(100deg, rgb(30 41 59) 40%, rgb(51 65 85) 50%, rgb(30 41 59) 60%);
+    background-size: 200% 100%;
+  }
+
+  @keyframes gb-skeleton-shimmer {
+    from {
+      background-position: 200% 0;
+    }
+
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(163, 42, 41, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(163, 42, 41, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .banking-tools-track {
+    animation: none;
+    transform: none;
+  }
+
+  .banking-tools-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .banking-tools-marquee {
+    overflow-x: auto;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Global Bank",
+  "short_name": "Global Bank",
+  "description": "Global Bank digital banking for multi-currency accounts, transfers, savings, cards, and secure account access.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#A32A29",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "/icon-192.png?v=2", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png?v=2", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512-maskable.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
